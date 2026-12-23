@@ -49,3 +49,14 @@ body::after{content:"";position:fixed;top:0;left:0;right:0;height:3px;background
 html.day header{background:#fbfaff;border-bottom:1px solid #d9d2f0}
 html.day header a,html.day header button{color:#1d1537;opacity:1}
 html.day .hero:before{color:#4c3a8f}
+.cert-row{display:block}
+.cert-row h3{font-size:clamp(30px,4vw,42px);margin:8px 0 26px}
+.cert-row .section-index,.clubs .section-index{font-size:18px}
+.cert-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.cert-list>div,.clubs>div{box-sizing:border-box;margin:0;padding:22px;border:1px solid light-dark(#cfc4f0,#3b3160);border-radius:16px;background:light-dark(#ffffff,#141022);color:light-dark(#1d1537,#f1edfb);font-size:19px;line-height:1.55;transition:transform .3s,border-color .3s}
+.cert-list>div{display:flex;gap:14px;align-items:flex-start}
+.cert-list>div span{color:#ffc15e;font-size:22px;color:light-dark(#8a5200,#ffc15e)}
+.cert-list>div:hover,.clubs>div:hover{transform:translateY(-5px);border-color:#a78bfa}
+.clubs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;align-items:stretch}
+.clubs .section-index{grid-column:1/-1}
+.clubs b{display:block;font-size:26px}.clubs small{display:block;margin-top:6px;font-size:17px;color:light-dark(#4d4668,#bdb5d1)}
