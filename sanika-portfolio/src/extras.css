@@ -60,3 +60,22 @@ html.day .hero:before{color:#4c3a8f}
 .clubs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;align-items:stretch}
 .clubs .section-index{grid-column:1/-1}
 .clubs b{display:block;font-size:26px}.clubs small{display:block;margin-top:6px;font-size:17px;color:light-dark(#4d4668,#bdb5d1)}
+
+/* Certification cards are interactive and keyboard accessible. */
+.cert-list .cert-card{width:100%;display:flex;align-items:center;gap:15px;text-align:left;cursor:pointer;font:inherit;}
+.cert-card .cert-copy{display:flex;flex-direction:column;gap:5px;flex:1}
+.cert-card .cert-copy b{font-size:15px;line-height:1.45}
+.cert-card .cert-copy small{font-size:12px;color:var(--muted)}
+.cert-card .cert-mark{font-size:21px;color:var(--purple)}
+.cert-card .cert-open{font-size:11px;color:var(--purple);white-space:nowrap}
+.cert-list .cert-card:hover{transform:translateY(-4px);border-color:#a78bfa}
+.cert-modal-backdrop{position:fixed;inset:0;z-index:1000;background:rgba(8,5,16,.72);backdrop-filter:blur(8px);display:grid;place-items:center;padding:20px}
+.cert-modal{position:relative;width:min(540px,100%);padding:34px;border:1px solid light-dark(#cfc4f0,#59447d);border-radius:14px;background:light-dark(#fbfaff,#171222);box-shadow:0 25px 90px rgba(0,0,0,.35)}
+.cert-modal h3{font:600 26px 'Space Grotesk';margin:16px 0 8px;color:var(--text)}
+.cert-modal p{color:var(--muted);font-size:14px}
+.cert-modal-close{position:absolute;right:16px;top:12px;border:0;background:transparent;color:var(--text);font-size:28px;cursor:pointer}
+.cert-modal-note{display:flex;flex-direction:column;gap:10px;margin-top:24px;padding:18px;border:1px dashed light-dark(#b9a7e0,#5c477d);border-radius:9px;color:var(--text)}
+.cert-modal-note span{font-size:13px;line-height:1.7;color:var(--muted)}
+.cert-modal-note code{color:var(--purple)}
+.photo-pending{opacity:.78;border-style:dashed!important}
+.photo-placeholder{padding:28px 18px;border:1px dashed light-dark(#b9a7e0,#5c477d);border-radius:10px;color:var(--muted);line-height:1.7}

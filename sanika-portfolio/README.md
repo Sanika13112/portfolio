@@ -34,3 +34,9 @@ The production-ready website is generated in the `dist/` folder. You can deploy 
 ## Before publishing
 
 The resume button currently downloads the uploaded `Resume 2026.pdf` as supplied. Review and update that PDF separately if you want its content to match every portfolio update. Check contact details and project links before making the site public.
+
+
+### Added event and project photos
+- `public/achievements/avishkar-poster.jpg` — AVISHKAR 2025 Hybrid Solar–Wind Charger poster.
+- `public/achievements/avishkar-team.jpg` — AVISHKAR event/team photo.
+- `public/achievements/robonav-prototype.jpg` — ROBONAV prototype photo.

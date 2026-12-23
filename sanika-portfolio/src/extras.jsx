@@ -82,7 +82,7 @@ export function AskLab() {
 }
 
 export function Marquee() {
-  const words = ['Machine Learning', 'NLP', 'Edge AI', 'FastAPI', 'React', 'ESP32', 'Python', 'Privacy Engineering'];
+  const words = ['Machine Learning', 'NLP', 'Edge AI', 'FastAPI', 'Java', 'ESP32', 'Python', 'Privacy Engineering'];
   return <div className="marquee" aria-hidden="true"><div>{[...words, ...words].map((w, i) => <span key={i}>{w} ✦</span>)}</div></div>;
 }
 
@@ -134,7 +134,7 @@ export function Explore({ project }) {
       <h3>{project.name}</h3><p>{project.type}</p><p>{project.description}</p>
       {project.more?.map(([h, t]) => <div key={h}><h4>{h}</h4>{Array.isArray(t) ? <Flow steps={t} /> : <p>{t}</p>}</div>)}
       <ul>{project.highlights.map(h => <li key={h}>{h}</li>)}</ul>
-      {project.name === 'BlinkCompile' && <><Photo file="adcet.jpg" title="BlinkCompile team at ADCET Hackathon" /></>}
+      {project.name === 'BlinkCompile' && <><Photo file="adcet.jpg" title="BlinkCompile team at ADCET Hackathon" /></>}{project.name === 'ROBONAV' && <Photo file="robonav-prototype.jpg" title="ROBONAV robot prototype" />}
       <p>Built with {project.stack.join(', ')}.</p>
       <a className="pill" href={project.link} target="_blank" rel="noreferrer">{project.link.endsWith('Sanika13112') ? 'GitHub profile' : 'GitHub code'}</a>{' '}
       {project.demo && <a className="pill" href={project.demo} target="_blank" rel="noreferrer">Live demo</a>}
@@ -144,14 +144,19 @@ export function Explore({ project }) {
 
 export function Photo({ file, title }) {
   const files = [].concat(file);
-  const src = `./achievements/${files[0]}`;
   const [ready, setReady] = useState(false);
   const [open, setOpen] = useState(false);
-  useEffect(() => { const i = new Image(); i.onload = () => setReady(true); i.src = src; }, [src]);
-  if (!ready) return null;
+  useEffect(() => {
+    let alive = true;
+    const i = new Image();
+    i.onload = () => alive && setReady(true);
+    i.onerror = () => alive && setReady(false);
+    i.src = `./achievements/${files[0]}`;
+    return () => { alive = false; };
+  }, [files[0]]);
   return <>
-    <button className="pill" onClick={() => setOpen(true)}>{files.length > 1 ? 'View photos' : 'View photo'}</button>
-    {open && <Popup label={title} onClose={() => setOpen(false)}><h3>{title}</h3>{files.map((f, i) => <img key={f} src={`./achievements/${f}`} alt={`${title}, photo ${i + 1}`} />)}</Popup>}
+    <button className={ready ? 'pill' : 'pill photo-pending'} onClick={() => setOpen(true)}>{ready ? (files.length > 1 ? 'View photos' : 'View photo') : 'Photo coming soon'}</button>
+    {open && <Popup label={title} onClose={() => setOpen(false)}><h3>{title}</h3>{ready ? files.map((f, i) => <img key={f} src={`./achievements/${f}`} alt={`${title}, photo ${i + 1}`} />) : <p className="photo-placeholder">The event photo will be added here. The Avishkar photo can be uploaded and connected to this section.</p>}</Popup>}
   </>;
 }
 

@@ -7,50 +7,64 @@ import { Boot, NeuralNet, Typer, AskLab, Marquee, ThemeToggle, Work, Explore, Ph
 
 const projects = [
   {
-    number: '01', name: 'Nigrani.AI', type: 'Privacy · AI · Compliance',
+    number: '01', name: 'Nigrani.AI', category: 'AI & Data', type: 'Privacy · AI · Compliance',
     description: 'A real-time DPDPA compliance monitoring platform that analyses application logs, API payloads and database events to identify potential privacy violations and sensitive data exposure. I built its log processing, PII detection and data masking.',
     highlights: ['PII detection and masking', 'Rule-based compliance engine', 'Consent and retention monitoring', 'Structured logs and live dashboard'],
     stack: ['Python', 'Microsoft Presidio', 'spaCy', 'REST APIs', 'Supabase', 'Structured Logging'],
     link: 'https://github.com/atharva134kadam/NigraniAI', linkText: 'View code', demo: 'https://nigrani-ai.vercel.app/'
   },
   {
-    number: '02', name: 'ShopSmart', type: 'Java Backend',
+    number: '02', name: 'ShopSmart', category: 'Backend', type: 'Java Backend',
     description: 'A Java and Spring Boot application I built on my own, used as the sample organisation that Nigrani.AI monitors.',
     highlights: ['Built independently', 'Sample organisation for Nigrani.AI'],
     stack: ['Java', 'Spring Boot'],
     link: 'https://github.com/Sanika13112', linkText: 'Explore GitHub'
   },
   {
-    number: '03', name: 'BlinkCompile', type: 'Edge AI · Model Optimization',
+    number: '03', name: 'BlinkCompile', category: 'AI & Data', type: 'Edge AI · Model Optimization',
     description: 'An AI model optimization platform for resource-constrained edge devices. It applies quantization and pruning, validates model performance and supports export for efficient deployment.',
     highlights: ['Model size optimization', 'Quantization and pruning', 'Performance validation', 'TFLite and ONNX export'],
     stack: ['Python', 'Machine Learning', 'Quantization', 'Pruning', 'Edge AI'],
     link: 'https://github.com/Sanika13112/blinkcompile', linkText: 'View project'
   },
   {
-    number: '04', name: 'KrushiMitra', type: 'AgriTech · Multilingual AI',
+    number: '04', name: 'KrushiMitra', category: 'AI & Data', type: 'AgriTech · Multilingual AI',
     description: 'A multilingual government-scheme platform and chatbot designed to help users discover and understand relevant agricultural and public-benefit schemes in Marathi, Hindi and English.',
     highlights: ['Government scheme chatbot', 'Multilingual interaction', 'PDF-based scheme information', 'Admin document and approval workflow'],
     stack: ['Python', 'FastAPI', 'React', 'Ollama', 'Qwen', 'Supabase'],
     link: 'https://github.com/Sanika13112', linkText: 'Explore GitHub'
   },
   {
-    number: '05', name: 'ROBONAV', type: 'Robotics · Embedded Systems',
+    number: '05', name: 'ROBONAV', category: 'IoT & Embedded', type: 'Robotics · Embedded Systems',
     description: 'A voice-based department navigation robot designed to guide visitors to classrooms using line following, junction handling and obstacle detection.',
     highlights: ['Voice-based destination input', 'IR sensor line following', 'Ultrasonic obstacle detection', 'Classroom arrival announcement'],
     stack: ['ESP32', 'Arduino', 'Embedded C/C++', 'IR Sensors', 'HC-SR04', 'L298N'],
     link: 'https://github.com/Sanika13112', linkText: 'Explore GitHub'
   },
   {
-    number: '06', name: 'StudyMate AI', type: 'NLP · Multi-Agent System',
+    number: '06', name: 'StudyMate AI', category: 'AI & Data', type: 'NLP · Multi-Agent System',
     description: 'A local AI study assistant for engineering students. A supervisor agent routes requests to focused tools for document Q&A, revision notes, lecture transcription, quizzes, notice translation and career guidance.',
     highlights: ['AskAway document Q&A with page references', 'QuickNotes and VoiceSnap', 'BrainCheck quizzes and feedback analysis', 'Multilingual notice translation and NLP pipeline'],
     stack: ['Python', 'Flask', 'Ollama', 'Qwen 2.5', 'NLTK', 'scikit-learn', 'fastText', 'MySQL'],
     link: 'https://github.com/Sanika13112/Multi-Agent-Student-Support-System', linkText: 'View project'
-  }
+  },
+  {
+    number: '07', name: 'EduSmart 360', category: 'Web & EdTech', type: 'EdTech · Academic ERP',
+    description: 'An educational ERP concept that brings student, faculty and parent workflows into one platform. The project includes academic progress tracking, attendance, course materials, assignments, faculty timetable generation and parent-facing updates.',
+    highlights: ['Student, faculty and parent portals', 'Academic progress and attendance tracking', 'Course materials and assignment management', 'Faculty timetable and leave workflows'],
+    stack: ['HTML', 'CSS', 'JavaScript', 'Academic Analytics', 'Dashboard UI'],
+    link: 'https://github.com/Sanika13112', linkText: 'Explore GitHub'
+  },
+  {
+    number: '08', name: 'AI Energy Meter', category: 'IoT & Embedded', type: 'IoT · Energy Analytics · AI',
+    description: 'An AI-assisted energy monitoring prototype that displays voltage, current, power and energy units, forecasts an electricity bill from a 28-day learning cycle, and includes an anomaly/fault monitor for unusual conditions.',
+    highlights: ['Live electrical parameter dashboard', '28-day data training and 29th-day bill forecast simulation', 'AI-style anomaly and fault monitoring', 'Consumption trend visualisation'],
+    stack: ['IoT', 'Energy Monitoring', 'JavaScript', 'Chart.js', 'Forecasting Simulation'],
+    link: 'https://github.com/Sanika13112', linkText: 'Explore GitHub'
+  },
 ];
 
-const main = ['Nigrani.AI', 'BlinkCompile', 'KrushiMitra', 'ROBONAV'];
+const main = ['Nigrani.AI', 'BlinkCompile', 'KrushiMitra', 'ROBONAV', 'StudyMate AI', 'EduSmart 360', 'AI Energy Meter'];
 projects.splice(0, projects.length, ...projects.filter(p => main.includes(p.name)));
 projects.forEach((p, i) => { p.number = String(i + 1).padStart(2, '0'); p.more = details[p.name]; });
 
@@ -70,25 +84,25 @@ const internships = [
 ];
 
 const certifications = [
-  'Foundational Course on Applied Machine Learning and AI — CII',
-  'Introduction to Modern AI — Cisco Networking Academy',
-  'Data Analytics Essentials — Cisco Networking Academy',
-  'Python Essentials — Cisco Networking Academy',
-  'Apply AI: Analyze Customer Reviews — Cisco Networking Academy',
-  'Operating Systems Basics — Cisco Networking Academy'
+  { name: 'Foundational Course on Applied Machine Learning and AI', issuer: 'Confederation of Indian Industry (CII)', category: 'AI & ML', date: '08 Jul 2026', file: './certificates/cii-applied-ml-ai.webp' },
+  { name: 'Introduction to Modern AI', issuer: 'Cisco Networking Academy', category: 'AI & ML', date: '10 Jun 2026', file: './certificates/introduction-to-modern-ai.pdf' },
+  { name: 'Data Analytics Essentials', issuer: 'Cisco Networking Academy', category: 'Data', date: '10 Jun 2026', file: './certificates/data-analytics-essentials.pdf' },
+  { name: 'Python Essentials 1', issuer: 'Cisco Networking Academy', category: 'Python', date: '28 Mar 2025', file: './certificates/python-essentials-1.pdf' },
+  { name: 'Python Essentials 2', issuer: 'Cisco Networking Academy', category: 'Python', date: '28 Mar 2025', file: './certificates/python-essentials-2.pdf' }
 ];
 
 function Icon({ children }) { return <span className="icon" aria-hidden="true">{children}</span>; }
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSkill, setActiveSkill] = useState(0);
+  const [projectFilter, setProjectFilter] = useState('All');
   const closeMenu = () => setMenuOpen(false);
   useSpotlight();
   return <>
     <Boot />
     <ThemeToggle />
     <header className="header">
-      <a className="brand" href="#home" onClick={closeMenu}>SM<span>.</span></a>
+      <a className="brand brand-logo" href="#home" onClick={closeMenu} aria-label="Sanika Mane home"><img src="./assets/sanika-logo.png" alt="Sanika Mane — AI/ML Engineer" /></a>
       <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">☰</button>
       <nav className={menuOpen ? 'nav open' : 'nav'}>
         {['About','Skills','Experience','Projects','Achievements','Contact'].map(x => <a key={x} href={`#${x.toLowerCase()}`} onClick={closeMenu}>{x}</a>)}
@@ -105,7 +119,7 @@ function App() {
           <p className="intro">Curious mind. Builder's mindset.</p>
           <h1>Sanika<br/><span>Mane.</span></h1>
           <h2><Typer /></h2>
-          <p className="hero-description"><strong>Looking for internships and entry-level roles in AI/ML, Java backend and DevOps from 2027.</strong><br/><br/>I explore how code, data and intelligent systems come together — from language-aware AI tools to edge-ready models and practical software that solves real problems.</p>
+          <p className="hero-description"><strong>Open to internship opportunities in AI/ML, Python development and Java backend.</strong><br/><br/>I explore how code, data and intelligent systems come together — from language-aware AI tools to edge-ready models and practical software that solves real problems.</p>
           <div className="hero-actions">
             <a className="button primary" href="#projects">Explore my work <span>↗</span></a>
             <a className="button secondary" href="./Sanika-Mane-Resume.pdf" download><Icon>↓</Icon> Download Resume</a>
@@ -162,8 +176,9 @@ function App() {
       </section>
 
       <section className="section projects-section" id="projects">
-        <div className="section-heading"><span className="section-index">04 / EXPERIMENTS THAT BECAME PROJECTS</span><h2>Ideas, meet <span>implementation.</span></h2><p className="section-sub">Four main projects. Internship work is in the Experience section.</p></div>
-        <div className="projects-list">{projects.map(project => <article className="project-card" key={project.number}><div className="project-number">{project.number}</div><div className="project-main"><div className="project-meta">{project.type}</div><h3>{project.name}</h3><p>{project.description}</p><div className="project-highlights">{project.highlights.map(h => <span key={h}>✦ {h}</span>)}</div><div className="project-tags">{project.stack.map(s => <span key={s}>{s}</span>)}</div></div><Explore project={project} /></article>)}</div>
+        <div className="section-heading"><span className="section-index">04 / EXPERIMENTS THAT BECAME PROJECTS</span><h2>Ideas, meet <span>implementation.</span></h2><p className="section-sub">Seven projects across AI, NLP, backend, IoT and education technology.</p></div>
+        <div className="filter-row" aria-label="Filter projects">{['All','AI & Data','IoT & Embedded','Backend','Web & EdTech'].map(category => <button key={category} className={projectFilter === category ? 'filter-chip active' : 'filter-chip'} onClick={() => setProjectFilter(category)}>{category}</button>)}</div>
+        <div className="projects-list">{projects.filter(project => projectFilter === 'All' || project.category === projectFilter).map(project => <article className="project-card" key={project.number}><div className="project-number">{project.number}</div><div className="project-main"><div className="project-meta">{project.category} · {project.type}</div><h3>{project.name}</h3><p>{project.description}</p><div className="project-highlights">{project.highlights.map(h => <span key={h}>✦ {h}</span>)}</div><div className="project-tags">{project.stack.map(s => <span key={s}>{s}</span>)}</div></div><Explore project={project} /></article>)}</div>
       </section>
 
       <section className="section achievements" id="achievements">
@@ -171,9 +186,9 @@ function App() {
         <div className="achievement-grid">
           <article className="achievement-card featured"><div className="award-icon">✧</div><span className="achievement-label">NATIONAL-LEVEL HACKATHON</span><h3>Rank 12 <span>/ 150 teams</span></h3><p>MIT India Hackathon 2026 · Team Vimarsha</p><small>Selected for the Grand Finale in Delhi with the Nigrani.AI / GuardRail DPDPA project.</small><Photo file={['mit-india-1.jpg', 'mit-india-2.jpg', 'mit-india-3.jpg']} title="MIT India Hackathon 2026" /></article>
           <article className="achievement-card"><div className="award-icon">⌁</div><span className="achievement-label">HACKATHON PARTICIPATION</span><h3>ADCET Hackathon <span>· Season 3</span></h3><p>Team Phoenix · BlinkCompile</p><small>Participated in the edge-device AI model optimization challenge, March 2026.</small><Photo file="adcet.jpg" title="ADCET Hackathon" /></article>
-          <article className="achievement-card"><div className="award-icon">✺</div><span className="achievement-label">PROJECT COMPETITION</span><h3>AVISHKAR 2025</h3><p>MIT Academy of Engineering</p><small>Presented the Hybrid Solar–Wind Charger project.</small><Photo file="avishkar.jpg" title="AVISHKAR 2025" /></article>
+          <article className="achievement-card"><div className="award-icon">✺</div><span className="achievement-label">PROJECT COMPETITION</span><h3>AVISHKAR 2025</h3><p>MIT Academy of Engineering</p><small>Presented the Hybrid Solar–Wind Charger project.</small><Photo file={["avishkar-poster.jpg", "avishkar-team.jpg"]} title="AVISHKAR 2025 · Hybrid Solar–Wind Charger" /></article>
         </div>
-        <div className="cert-row"><div><span className="section-index">CERTIFICATIONS</span><h3>Continuous learning.</h3></div><div className="cert-list">{certifications.map(c => <div key={c}><span>↗</span>{c}</div>)}</div></div>
+        <div className="cert-row"><div><span className="section-index">CERTIFICATIONS</span><h3>Selected credentials.</h3><p className="cert-intro">A few relevant certificates in AI, data and Python.</p></div><div className="cert-list">{certifications.map(c => <a className="cert-card" key={c.name} href={c.file} target="_blank" rel="noreferrer"><span className="cert-mark">↗</span><span className="cert-copy"><b>{c.name}</b><small>{c.issuer} · {c.date}</small></span><span className="cert-open">View ↗</span></a>)}</div></div>
         <div className="clubs"><span className="section-index">CAMPUS COMMUNITIES</span><div><b>AAAI</b><small>Member · 2025–26</small></div><div><b>ASTRA</b><small>CSE-AIML student club member</small></div><div><b>Algovedas</b><small>Student club member</small></div></div>
       </section>
 
