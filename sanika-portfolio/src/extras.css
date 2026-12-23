@@ -1,0 +1,51 @@
+.boot{position:fixed;inset:0;z-index:99;background:light-dark(#f0eff7,#090810);display:grid;place-content:center;text-align:center;cursor:pointer}
+.boot b{font:700 clamp(70px,16vw,160px)/1 'Space Grotesk';color:light-dark(#4600c2,#c7a7ff)}.boot p{color:var(--muted)}
+.boot i{position:fixed;left:0;bottom:0;height:5px;background:linear-gradient(90deg,light-dark(#3e1da4,#8b6ee5),light-dark(#2b0047,#e3b8ff))}
+body::after{content:"";position:fixed;top:0;left:0;right:0;height:3px;background:light-dark(#6d00c2,#d8a6ff);transform-origin:left;transform:scaleX(var(--read,0));z-index:30}
+.hero{isolation:isolate}.neural{position:absolute;inset:0;width:100%;height:100%;z-index:-1;-webkit-mask-image:radial-gradient(ellipse,#000 45%,transparent 75%);mask-image:radial-gradient(ellipse,#000 45%,transparent 75%)}
+.marquee{overflow:hidden;background:light-dark(#3508ba,#a78bfa);color:light-dark(#e3ddf3,#120c22);transform:rotate(-1.5deg) scale(1.02);padding:14px 0;font:700 22px 'Space Grotesk'}
+.marquee div{display:flex;width:max-content;animation:slide 28s linear infinite}.marquee span{margin-right:28px;white-space:nowrap}.marquee:hover div{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.asklab{max-width:860px;margin:90px auto 0;padding:32px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+.asklab h2{margin:0 0 18px;font:700 30px 'Space Grotesk'}
+.ask-buttons{display:flex;flex-wrap:wrap;gap:10px}.ask-buttons button{background:none;color:light-dark(#0b0517,#eee8fa);border:1px solid light-dark(rgba(58,0,194,.35),rgba(191,164,255,.35));border-radius:30px;padding:10px 16px;cursor:pointer}
+.ask-buttons button.on,.ask-buttons button:hover{background:light-dark(#3508ba,#a78bfa);color:light-dark(#e3ddf3,#120c22)}
+.ask-answer{min-height:64px;margin:22px 0 0;font:500 19px/1.6 'Space Grotesk';color:light-dark(#0c0033,#d8ccff)}
+.project-card,.achievement-card{background-image:radial-gradient(380px circle at var(--mx,-500px) var(--my,-500px),light-dark(rgba(53,8,186,.2),rgba(167,139,250,.2)),transparent 70%)}
+.photo-frame img{transition:transform .5s}.photo-frame:hover img{transform:scale(1.07)}
+@media(max-width:900px){.asklab{margin:60px 18px 0;padding:22px}}
+@media(prefers-reduced-motion:reduce){.marquee div{animation:none}}
+.demo-link,.job-link{color:light-dark(#6d00c2,#d8a6ff);font-size:14px;text-decoration:underline}
+.demo-link{grid-column:2;justify-self:start}.job-link{display:block;margin-top:10px}
+.project-card .project-link{width:auto;height:auto;border-radius:30px;padding:12px 20px;font-size:16px;font-weight:700;white-space:nowrap;background:#ffc15e;color:#1a1020;border:0;justify-self:end;align-self:start}
+.button.primary{background:#ffc15e;color:#1a1020;box-shadow:0 0 32px light-dark(rgba(194,119,0,.35),rgba(255,193,94,.35))}
+.achievement-card.featured h3{font-size:clamp(34px,4vw,48px);color:#ffc15e}
+.hero-description{font-size:18px}.demo-link,.job-link{font-size:16px}
+@media(max-width:900px){.project-card .project-link{grid-column:2;justify-self:start}}
+.asklab textarea{width:100%;background:light-dark(#f0eff7,#090810);color:light-dark(#000000,#fff);border:1px solid var(--line);border-radius:10px;padding:14px;font:16px/1.6 'DM Sans',sans-serif;resize:vertical}
+.found{color:#ffc15e;font-size:18px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.filters button{background:none;color:light-dark(#0b0517,#eee8fa);border:1px solid light-dark(rgba(58,0,194,.35),rgba(191,164,255,.35));border-radius:30px;padding:10px 18px;font-size:16px;cursor:pointer}
+.filters button.on{background:#ffc15e;color:#1a1020}
+.pill{display:inline-block;margin-top:14px;background:#ffc15e;color:#1a1020;border:0;border-radius:30px;padding:12px 20px;font-size:16px;font-weight:700;cursor:pointer}
+.popup{width:min(640px,92vw);max-height:88vh;padding:0;border:1px solid var(--line);border-radius:18px;background:light-dark(#e5e3ef,#12101c);color:light-dark(#07040d,#f5f2fb);font-size:16px;line-height:1.7}
+.popup>div{padding:26px}.popup::backdrop{background:light-dark(rgba(248,246,255,.8),rgba(3,2,8,.8))}.popup h3{font-size:30px;margin:0 0 6px}.popup img{display:block;margin-top:14px;width:100%;border-radius:10px}
+.popup-close{float:right;background:none;color:light-dark(#000000,#fff);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
+.project-card>.pill{grid-column:2;justify-self:start}
+:root{color-scheme:dark}html.day{color-scheme:light}
+.theme-toggle{position:fixed;right:18px;bottom:18px;z-index:40;border:0;border-radius:30px;padding:13px 20px;font-size:16px;font-weight:700;background:#ffc15e;color:#1a1020;cursor:pointer}
+.photo-frame{width:300px;height:385px}.hero-visual{height:480px}
+@media(max-width:600px){.photo-frame{width:265px;height:340px}.hero-visual{height:430px}}
+.flow{list-style:none;padding:0;margin:10px 0}.flow li{border:1px solid light-dark(#3508ba,#a78bfa);border-radius:12px;padding:10px 14px;text-align:center;animation:rise .5s both}
+.flow li+li{margin-top:30px;position:relative}.flow li+li::before{content:'↓';position:absolute;top:-29px;left:50%;color:light-dark(#c2005a,#ff7ab8);font-weight:700}
+.flow li:nth-child(2){animation-delay:.12s}.flow li:nth-child(3){animation-delay:.24s}.flow li:nth-child(4){animation-delay:.36s}.flow li:nth-child(5){animation-delay:.48s}
+.hero h1{background:linear-gradient(90deg,light-dark(#3f0ab8,#8b5cf6),light-dark(#b01260,#ec4899),light-dark(#ba7808,#f59e0b),light-dark(#47ebd9,#14b8a6),light-dark(#3f0ab8,#8b5cf6));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flowColor 9s linear infinite}
+.hero h1 *{color:inherit;-webkit-text-fill-color:transparent}
+@keyframes flowColor{to{background-position:300% 0}}@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.project-card,.achievement-card{transition:transform .35s,box-shadow .35s}.project-card:hover,.achievement-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px light-dark(rgba(63,10,184,.25),rgba(139,92,246,.25))}
+@supports(animation-timeline:view()){.project-card,.achievement-card,.section h2{animation:rise both;animation-timeline:view();animation-range:entry 0% entry 45%}}
+.achievement-card.featured h3{color:light-dark(#8a5200,#ffc15e)}.found,.popup h4{color:light-dark(#6d28d9,#d8a6ff)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html.day header{background:#fbfaff;border-bottom:1px solid #d9d2f0}
+html.day header a,html.day header button{color:#1d1537;opacity:1}
+html.day .hero:before{color:#4c3a8f}
